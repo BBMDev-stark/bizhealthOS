@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 14px; }
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #111;
+  background: #f4f5f9;
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #b8b8b8; }
+
+/* Animations */
+@keyframes anim-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes anim-fade { from { opacity:0; } to { opacity:1; } }
+@keyframes skeleton-wave { 0%,100% { opacity:.6; } 50% { opacity:.3; } }
+
+.anim-in   { animation: anim-in  .35s cubic-bezier(0.22,1,0.36,1) both; }
+.anim-in-1 { animation: anim-in  .35s cubic-bezier(0.22,1,0.36,1) .06s both; }
+.anim-in-2 { animation: anim-in  .35s cubic-bezier(0.22,1,0.36,1) .12s both; }
+.anim-in-3 { animation: anim-in  .35s cubic-bezier(0.22,1,0.36,1) .18s both; }
+.anim-in-4 { animation: anim-in  .35s cubic-bezier(0.22,1,0.36,1) .24s both; }
+.anim-fade { animation: anim-fade .3s ease both; }
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.5s ease-in-out infinite;
+  border-radius: 10px;
+}
+
+/* Range input */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid currentColor;
+  box-shadow: 0 1px 4px rgba(0,0,0,.15);
+  cursor: pointer;
+  transition: transform .1s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+/* Color input */
+input[type="color"] { cursor: pointer; }
+
+/* Number input - hide arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+/* Date input */
+input[type="date"]::-webkit-calendar-picker-indicator { opacity: .5; cursor: pointer; }
+
+/* Table row hover */
+tr { transition: background .1s; }
+
+/* Focus ring */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #2952b8;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Print */
+@media print { body { overflow: auto; background: white; } }

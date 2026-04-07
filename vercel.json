@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "functions": {
+    "pages/api/**/*.js": {
+      "maxDuration": 30
+    },
+    "pages/api/ai/chat.js": {
+      "maxDuration": 90
+    },
+    "pages/api/ai/insights.js": {
+      "maxDuration": 120
+    },
+    "pages/api/ai/root-cause.js": {
+      "maxDuration": 90
+    },
+    "pages/api/forecast/regenerate.js": {
+      "maxDuration": 60
+    },
+    "pages/api/import.js": {
+      "maxDuration": 60
+    }
+  }
+}
