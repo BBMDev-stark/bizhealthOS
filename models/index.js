@@ -22,11 +22,10 @@ const userSchema = new Schema({
   dept_pages: [{ type:String }],
 },{ timestamps:true });
 
-userSchema.pre('save', async function(next){
-  if(!this.isModified('password')) return next();
+userSchema.pre('save', async function(){
+  if(!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, parseInt(process.env.BCRYPT_SALT_ROUNDS)||12);
   if(!this.avatar) this.avatar = this.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
-  next();
 });
 userSchema.methods.comparePassword = function(p){ return bcrypt.compare(p,this.password); };
 userSchema.methods.getPermissions = function(){
